@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../styles/MyClubs.css";
 import { Link } from "react-router-dom";
+import { api } from "../api"
 
 //dummy club data for till we connect to the backend
 
@@ -37,11 +38,19 @@ const dummyClubs = [
 
 export default function MyClubs() { 
 
+    //Store real data to display
+    const [clubs, setClubs] = useState([]);
+
+    //Load clubs data on component mount
+    useEffect(() => {
+        setClubs(dummyClubs);
+    }, []);
+
     //Store the user's current search input
     const [search, setSearch] = useState("");
 
     //Filter clubs based on names
-    const filteredClubs = dummyClubs.filter((club) => 
+    const filteredClubs = clubs.filter((club) => 
       club.name.toLowerCase().includes(search.toLowerCase())
     );
 
