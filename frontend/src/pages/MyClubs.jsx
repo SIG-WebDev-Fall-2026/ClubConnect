@@ -3,39 +3,6 @@ import "../styles/MyClubs.css";
 import { Link } from "react-router-dom";
 import { api } from "../api"
 
-//dummy club data for till we connect to the backend
-
-const dummyClubs = [
-  {
-    id: 1,
-    name: "ACM Web Dev",
-    description: "Learn web development, build projects, and collaborate with other students",
-    role: "Member",
-    icon: "💻",
-  },
-  {
-    id: 2,
-    name: "Computer Club",
-    description: "Connect with students interested in programming, technology, and computing",
-    role: "Member",
-    icon: "🖥️",
-  },
-  {
-    id: 3,
-    name: "Honors Society",
-    description: "Explore academic opportunities, leadership, and community involvement",
-    role: "Member",
-    icon: "🎓",
-  },
-{
-    id: 4,
-    name: "Honors Society 2",
-    description: "Explore academic opportunities, leadership, and community involvement",
-    role: "Member",
-    icon: "🎓",
-  },
-];
-
 export default function MyClubs() { 
 
     //Store real data to display
@@ -43,7 +10,26 @@ export default function MyClubs() {
 
     //Load clubs data on component mount
     useEffect(() => {
-        setClubs(dummyClubs);
+        async function loadSavedClubs() {
+            try {
+                const data = await api.getSavedClubs();
+
+                console.log("Saved clubs from backend:", data);
+
+
+                const formattedClubs = data.map((club) => ({
+                    id: club.club_id,
+                    name: club.club_name,
+                    description: club.club_description,
+                    icon: "🏛️", // Placeholder icon, replace with actual icon 
+                }));
+
+                setClubs(formattedClubs);
+            } catch (error) {
+                console.error("Failed to load saved clubs:", error);
+            }
+        }
+        loadSavedClubs();
     }, []);
 
     //Store the user's current search input
@@ -59,7 +45,7 @@ export default function MyClubs() {
             {/* Page heading */}
             <header className="myclubs-header">
                 <h1>My Clubs</h1>
-                <p>Here's a list of clubs you're currently a member of:</p>
+                <p>Here's a list of your saved clubs:</p>
             </header>
 
             {/* Main club list container */}

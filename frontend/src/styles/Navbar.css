@@ -72,3 +72,33 @@
 .profile-menu span {
     font-size: 14px;
 }
+
+/* CSS For Mobile View */
+@media (max-width: 750px) {
+    .navbar-content {
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 0;
+    }
+
+    .navbar-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .profile-menu {
+        margin-left: auto;
+    }
+
+    .navbar h1 {
+        font-size: 18px;
+        margin-right: 0;
+    }
+
+    .navbar-links a,
+    .profile-menu span {
+        font-size: 13px;
+    }
+}
